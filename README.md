@@ -110,4 +110,31 @@ The goal of AmbiFlow is to allow users to shape an ambient environment without n
   </tr>
 </table>
 
+---
 
+## Installation
+
+1. Clone the repository and open `AmbiFlow.xcodeproj` in Xcode.
+2. **Firebase setup (required for `FirebaseApp.configure()`):** Firebase configuration files are intentionally excluded from version control (`.gitignore`) for security.
+   - Create a project in the Firebase Console and register an iOS app matching your `AmbiFlow` bundle identifier.
+   - Download `GoogleService-Info.plist` and place it inside the `AmbiFlow/` target folder (not just the repository root).
+   - In Xcode, confirm **Target Membership** for `AmbiFlow` is checked and the file is included in **Build Phases → Copy Bundle Resources**.
+3. Clean the build folder (`Shift + Cmd + K`) and run on an iOS Simulator (`Cmd + R`).
+
+> **Local/offline testing without Firebase:** If you only want to test local audio or UI flows without a Firebase project, guard or temporarily bypass `FirebaseApp.configure()` in your startup code.
+
+---
+
+## Architecture
+
+- **UI Layer:** SwiftUI views for the welcome flow, playlists, mixer, melody controls, and generative voice controls.
+- **Audio Engine:** `AVAudioUnitSampler` and layered ambient playback for real-time mixing.
+- **Backend / Sync:** Firebase SDK integration (configured locally via an untracked `GoogleService-Info.plist`).
+
+---
+
+## Roadmap
+
+- Expand community soundscape sharing and preset syncing.
+- Add optional offline/no-Firebase startup guard for easier contributor setup.
+- Continue refining Harmonic Soundstage visuals and performance.
